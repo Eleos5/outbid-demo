@@ -1,0 +1,22 @@
+OUTBID!  /  Late Shift  /  Single-player playtest 0.4.1
+
+The apartment kits, resident models and props were made for OUTBID! in
+Blender. The title logo, menu icons, meadow wallpaper, faces, posters,
+printed paper and packaging textures were generated using OpenAI ImageGen.
+Original ambience and effects were generated with Sound, edited and
+mixed for the game.
+
+Material scans from Poly Haven, released under CC0
+https://polyhaven.com/license
+Amal Kumar         https://polyhaven.com/a/worn_cracked_plaster
+Amal Kumar         https://polyhaven.com/a/blue_plaster_weathered
+Rob Tuytel         https://polyhaven.com/a/decrepit_wallpaper
+Rob Tuytel         https://polyhaven.com/a/denim_fabric
+Rohit Seervi       https://polyhaven.com/a/dirty_carpet
+Dimitrios Savva    https://polyhaven.com/a/wood_floor_worn
+Dimitrios Savva and Rico Cilliers
+                   https://polyhaven.com/a/wood_table_worn
+
+Game engine
+Godot 4.8. See Godot-LICENSE.txt and Godot-COPYRIGHT.txt included
+with this build.

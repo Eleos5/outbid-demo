@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUTBID! · Buy low. Sell high. Make rent.</title>
+<meta name="description" content="Play OUTBID! in your browser. It's January 2009. Flip collectibles from your bedroom PC and make rent in apartment 4B.">
+<meta name="theme-color" content="#065ca4">
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #03101a; color: white; font: 16px/1.4 "Segoe UI", Tahoma, sans-serif; }
+  main, #load { position: fixed; inset: 0; display: grid; place-items: center; }
+  canvas { display: block; width: min(100vw, 177.777778vh); height: auto; outline: none; touch-action: none; }
+  #load {
+    background: linear-gradient(#0060c62b, transparent 68%), url("meadow.png") center / 100% 100%, linear-gradient(#0757d5, #39c2fb 69%, #81ca29);
+    text-align: center; text-shadow: 0 2px 3px #004580; overflow: auto;
+  }
+  #splash { width: min(92vw, 84vh, 620px); margin: 18px auto 60px; }
+  #logo { display: block; width: 100%; height: auto; transform: rotate(-3deg); filter: drop-shadow(0 6px 7px #01457860); }
+  h1 { font-size: clamp(17px, 3.2vh, 26px); font-weight: 600; margin: .45em auto 1.6em; }
+  #transfer {
+    width: 84%; margin: auto; padding: 13px 20px 17px; border: 1px solid #00508e; border-radius: 16px;
+    background: linear-gradient(#e7fbffaa, #82dbff70 6%, #4aaff990 48%, #0282c5ac 50%, #004795b5 94%, #11bfffad);
+    box-shadow: inset 0 1px 2px 1px #e9ffff, 0 5px 14px #003e8050; backdrop-filter: blur(12px);
+  }
+  #state { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: clamp(13px,2.4vh,18px); }
+  #rail { margin-top: 9px; height: 19px; padding: 2px; background: #003f77; border-radius: 10px; box-shadow: 0 1px 1px #eaffff, inset 0 2px 4px #01253f; }
+  #fill {
+    background: linear-gradient(#e4ffbb,#affa53 41%,#69d300 47%,#40a600 73%,#b6fc4e);
+    width: 0; height: 100%; border-radius: 8px; transition: width .25s; overflow: hidden;
+  }
+  #fill::after { display: block; content: ""; height: 100%; background: linear-gradient(100deg,transparent 34%,#fff9,transparent 66%); animation: gloss 1.6s linear infinite; }
+  @keyframes gloss { from { transform:translateX(-85%); } to { transform:translateX(85%); } }
+  @media (prefers-reduced-motion:reduce) { #fill::after { animation: none; } }
+  footer {
+    position: fixed; inset: auto 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5em;
+    padding: 10px; border-top: 1px solid #fff; font-size: 14px; background: linear-gradient(#3c8eb7e8,#005189ed 52%,#003d71ed 55%,#095b88ea);
+  }
+  a { color: inherit; }
+  #retry { display: inline-block; margin-top: 12px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="canvas" tabindex="0" width="1280" height="720" aria-label="OUTBID! game"></canvas>
+  <div id="load">
+    <div id="splash">
+      <img id="logo" src="outbid.png" alt="OUTBID!" width="2172" height="724">
+      <h1>Buy low. Sell high. Make rent.</h1>
+      <div id="transfer">
+        <div id="state"><span id="step" role="status">Connecting to apartment 4B…</span><span id="amount"></span></div>
+        <div id="rail"><div id="fill"></div></div>
+        <a id="retry" hidden href="./">Try again</a>
+        <noscript>Enable JavaScript to play.</noscript>
+      </div>
+    </div>
+    <footer>
+      <span>Desktop · Keyboard and mouse · Saves in this browser</span>
+      <a target="_blank" rel="noopener" href="CREDITS.txt">Credits</a>
+      <a target="_blank" rel="noopener" href="Godot-LICENSE.txt">Godot license</a>
+      <a target="_blank" rel="noopener" href="Godot-COPYRIGHT.txt">Notices</a>
+    </footer>
+  </div>
+</main>
+<script src="index.js"></script>
+<script>
+  const canvas = document.getElementById('canvas');
+  const step = document.getElementById('step');
+  const amount = document.getElementById('amount');
+  const fill = document.getElementById('fill');
+  const overlay = document.getElementById('load');
+  canvas.addEventListener('contextmenu', event => event.preventDefault());
+
+  function failed(message) {
+    step.textContent = message;
+    amount.hidden = document.getElementById('rail').hidden = true;
+    document.getElementById('retry').hidden = false;
+  }
+
+  async function start() {
+    const missing = Engine.getMissingFeatures({ threads: false });
+    if (missing.length || !canvas.requestPointerLock) {
+      failed('Use a desktop browser with WebGL 2, WebAssembly and mouse capture enabled. Check that hardware acceleration is on.');
+      return;
+    }
+    const game = new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35144416,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+    await game.startGame({
+      canvas,
+      onProgress(current, total) {
+        if (!total) return;
+        const percent = Math.floor(100 * Math.min(current / total, 1));
+        amount.textContent = fill.style.width = percent + '%';
+        step.textContent = percent === 100 ? 'Starting up the PC…' : 'Loading apartment 4B…';
+      }
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      overlay.remove();
+      canvas.focus();
+    }));
+  }
+
+  start().catch(error => {
+    console.error(error);
+    failed('The game couldn’t start. Check your connection and reload the page.');
+  });
+</script>
+</body>
+</html>
+
