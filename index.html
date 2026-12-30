@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>OUTBID! · Buy low. Sell high. Make rent.</title>
-<meta name="description" content="Play OUTBID! in your browser. It's January 2009. Flip collectibles from your bedroom PC and make rent in apartment 4B.">
+<meta name="description" content="It's January 2009. Rent is due in three days. Sell what you can from the PC in your room.">
 <meta name="theme-color" content="#065ca4">
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
@@ -65,7 +65,7 @@
       <img id="logo" src="outbid.png" alt="OUTBID!" width="2172" height="724">
       <h1>Buy low. Sell high. Make rent.</h1>
       <div id="transfer">
-        <div id="state"><span id="step" role="status">Connecting to apartment 4B…</span><span id="amount"></span></div>
+        <div id="state"><span id="step" role="status">Loading OUTBID!</span><span id="amount"></span></div>
         <div id="rail"><div id="fill"></div></div>
         <a id="retry" hidden href="./">Try again</a>
         <noscript>Enable JavaScript to play.</noscript>
@@ -87,15 +87,15 @@
   <section>
     <form id="move-in">
       <h2>Play with roommates</h2>
-      <p>Host a new apartment or join a friend. Your solo save stays separate.</p>
+      <p>Host a game or join a friend. Your solo save stays separate.</p>
       <label>Display name <input required maxlength="16" id="handle" placeholder="Your nickname" autocomplete="off"></label>
       <fieldset><legend>Pick your lifestyle</legend>
-        <label><input type="radio" name="role" value="0" checked> Normie <small>$210 rent · Balanced</small></label>
-        <label><input type="radio" name="role" value="1"> Chud <small>$185 rent · Less sleep</small></label>
-        <label><input type="radio" name="role" value="2"> Clean Freak <small>$235 rent · Higher margins</small></label>
+        <label><input type="radio" name="role" value="0" checked> Normie <small>$210 rent · 8h sleep</small></label>
+        <label><input type="radio" name="role" value="1"> Chud <small>$185 rent · 6h sleep</small></label>
+        <label><input type="radio" name="role" value="2"> Clean Freak <small>$235 rent · 9h sleep</small></label>
       </fieldset>
       <div id="invite-entry"><label>Invite link or code <input id="join-code" autocomplete="off" spellcheck="false" maxlength="256" placeholder="Paste to join"></label></div>
-      <p class="muted">Play with people you trust. PeerJS connects browsers directly and peers may see your IP address. The host keeps this tab active. Leaving as host ends the run.</p>
+      <p class="muted">Only invite people you trust. Players may see your IP address over WebRTC. If the host closes or reloads the tab, everyone loses the run.</p>
       <div class="actions"><button id="host" class="primary">Host apartment</button><button id="join">Join apartment</button></div>
     </form>
     <div id="lobby" hidden>
@@ -134,7 +134,7 @@
       failed('Use a browser with WebGL 2, WebAssembly and touch or mouse controls. Check that hardware acceleration is on.');
       return;
     }
-    const game = new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35175852,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+    const game = new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35181496,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
     await game.startGame({
       canvas,
       onProgress(current, total) {

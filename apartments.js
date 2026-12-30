@@ -111,7 +111,7 @@
     inbound.set(seat,{call,audio});
     call.on('stream',remote=>{
       audio.srcObject=remote;
-      audio.play().catch(()=>note('Click in the game to hear roommates.'));
+      audio.play().catch(()=>note(window.OutbidTouch.active?'Tap to hear your roommates.':'Click to hear your roommates.'));
       updateVoice();
     });
     const ended=()=>{
@@ -148,7 +148,7 @@
       el('voice').textContent='Mute mic';
       status('Mic on. Roommates nearby can hear you. '+(window.OutbidTouch.active?'Tap the mic indicator to mute.':'Press M in game to mute.'));
       updateVoice();
-    } catch {status('No microphone available. Check browser permission or use text chat.');}
+    } catch {status('Mic unavailable. Check your browser permissions or type a message.');}
     finally {micPending=false;}
   };
   function drawRoster() {
@@ -183,8 +183,8 @@
     el('play').textContent=playing?'Back to game':'Start game';
     el('leave').textContent=hosting()?'Close apartment':'Leave';
     el('voice').hidden=!playing;
-    el('hint').textContent=playing?(window.OutbidTouch.active?'Tap 4B Pals':'Press Tab')+' to send cash, chat, or switch on proximity voice. Time keeps moving.':
-      (hosting()?'Share your invite with up to three friends. They can also move in after you start. Keep this tab active.':'Waiting for the host to start the game. Your lifestyle stays private.');
+    el('hint').textContent=playing?(window.OutbidTouch.active?'Tap 4B Pals':'Press Tab')+' for chat and gifts. Only nearby roommates can hear your mic. The clock keeps running.':
+      (hosting()?'Keep this tab open and active. Up to three friends can join, even after you start.':'Waiting for the host to start. Only the host receives your lifestyle choice.');
     updateVoice();
   }
   function announce() {
@@ -233,14 +233,14 @@
   }
   function leave() {
     if(!peer){disconnect();return;}
-    if(playing && hosting() && !window.confirm('End this run for everyone? Online runs are temporary.')) return;
+    if(playing && hosting() && !window.confirm('Close the apartment? Everyone will lose this run.')) return;
     if(hosting()) broadcast({type:'end'});
     disconnect();
   }
   function setAway(away) {
     if (hostAway===away) return;
     hostAway=away;
-    note(away?'Host tab inactive · waiting for the host to return':'Host is back');
+    note(away?'The host switched tabs. Waiting for them to come back.':'Host is back');
   }
   document.addEventListener('visibilitychange',()=>{
     if(hosting()) broadcast({type:'away',away:document.hidden});
@@ -344,7 +344,7 @@
     const name=clean(el('handle').value,16);
     const role=Number(el('move-in').elements.role.value);
     if(!name) return status('Choose a display name.');
-    if(typeof Peer==='undefined' || !window.RTCPeerConnection) return status('WebRTC unavailable. Try a current desktop browser.');
+    if(typeof Peer==='undefined' || !window.RTCPeerConnection) return status('This browser could not start WebRTC. Try another browser.');
     code=isHost?crypto.randomUUID().replaceAll('-','').slice(0,16):inviteCode(el('join-code').value);
     if(!codePattern.test(code)) return status('Paste a valid apartment link or 16-character code.');
     el('join').disabled=el('host').disabled=true;
@@ -414,8 +414,8 @@
   };
   el('copy').onclick=async()=>{
     el('invite').select();
-    try {await navigator.clipboard.writeText(el('invite').value);status('Invite copied. Share it with trusted friends.');}
-    catch { status('Press Ctrl+C to copy the selected invite.'); }
+    try {await navigator.clipboard.writeText(el('invite').value);status('Invite copied. Anyone with the link can join.');}
+    catch { status(window.OutbidTouch.active?'Press and hold the link, then choose Copy.':'Press Ctrl+C to copy the selected invite.'); }
   };
   el('play').onclick=()=>{
     if(hosting() && !started) {
