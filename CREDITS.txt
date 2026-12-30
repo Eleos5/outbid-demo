@@ -1,4 +1,4 @@
-OUTBID!  /  Late Shift  /  Single-player playtest 0.4.1
+OUTBID!  /  Late Shift  /  Browser playtest
 
 The apartment kits, resident models and props were made for OUTBID! in
 Blender. The title logo, menu icons, meadow wallpaper, faces, posters,
@@ -20,3 +20,5 @@ Dimitrios Savva and Rico Cilliers
 Game engine
 Godot 4.8. See Godot-LICENSE.txt and Godot-COPYRIGHT.txt included
 with this build.
+
+Online play uses PeerJS 1.5.5. See PeerJS-LICENSE.txt.

@@ -9,6 +9,7 @@
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
+<link rel="stylesheet" href="apartments.css">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #03101a; color: white; font: 16px/1.4 "Segoe UI", Tahoma, sans-serif; }
@@ -63,9 +64,44 @@
       <a target="_blank" rel="noopener" href="CREDITS.txt">Credits</a>
       <a target="_blank" rel="noopener" href="Godot-LICENSE.txt">Godot license</a>
       <a target="_blank" rel="noopener" href="Godot-COPYRIGHT.txt">Notices</a>
+      <a target="_blank" rel="noopener" href="PeerJS-LICENSE.txt">PeerJS</a>
     </footer>
   </div>
 </main>
+<div id="online-note" role="status" hidden></div>
+<div id="mic-live" hidden>● Mic on · M to mute</div>
+<dialog id="pals" aria-labelledby="pals-title">
+  <header><span class="buddies" aria-hidden="true"><i></i><i></i><i></i></span>
+    <b id="pals-title">4B Pals</b><span id="room-count"></span><button type="button" id="hide-pals" aria-label="Close">×</button>
+  </header>
+  <section>
+    <form id="move-in">
+      <h2>Play with roommates</h2>
+      <p>Host a new apartment or join a friend. Your solo save stays separate.</p>
+      <label>Display name <input required maxlength="16" id="handle" placeholder="Your nickname" autocomplete="off"></label>
+      <fieldset><legend>Pick your lifestyle</legend>
+        <label><input type="radio" name="role" value="0" checked> Normie <small>$210 rent · Balanced</small></label>
+        <label><input type="radio" name="role" value="1"> Chud <small>$185 rent · Less sleep</small></label>
+        <label><input type="radio" name="role" value="2"> Clean Freak <small>$235 rent · Higher margins</small></label>
+      </fieldset>
+      <div id="invite-entry"><label>Invite link or code <input id="join-code" autocomplete="off" spellcheck="false" maxlength="256" placeholder="Paste to join"></label></div>
+      <p class="muted">Play with people you trust. PeerJS connects browsers directly and peers may see your IP address. The host keeps this tab active. Leaving as host ends the run.</p>
+      <div class="actions"><button id="host" class="primary">Host apartment</button><button id="join">Join apartment</button></div>
+    </form>
+    <div id="lobby" hidden>
+      <h2 id="heading">Apartment 4B</h2>
+      <div class="share"><input readonly aria-label="Invite link" id="invite"><button id="copy">Copy invite</button></div>
+      <ol id="roommates"></ol>
+      <div id="messages" role="log" aria-label="Apartment messages"></div>
+      <form id="chat" class="share"><input id="line" aria-label="Write a message" placeholder="Message everyone…" maxlength="160" required autocomplete="off"><button>Send</button></form>
+      <p id="hint" class="muted"></p>
+      <div class="actions"><button id="leave">Leave</button><button id="voice" hidden>Turn on mic</button><button class="primary" id="play">Move in</button></div>
+    </div>
+    <div id="network-status" role="status" hidden></div>
+  </section>
+</dialog>
+<script src="peerjs.min.js"></script>
+<script src="apartments.js"></script>
 <script src="index.js"></script>
 <script>
   const canvas = document.getElementById('canvas');
@@ -87,7 +123,7 @@
       failed('Use a desktop browser with WebGL 2, WebAssembly and mouse capture enabled. Check that hardware acceleration is on.');
       return;
     }
-    const game = new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35144416,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+    const game = new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35167176,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
     await game.startGame({
       canvas,
       onProgress(current, total) {
@@ -100,6 +136,7 @@
     requestAnimationFrame(() => requestAnimationFrame(() => {
       overlay.remove();
       canvas.focus();
+      window.OutbidNet?.ready();
     }));
   }
 

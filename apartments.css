@@ -1,0 +1,48 @@
+#pals {
+  width: min(594px,96vw); max-height: 96vh; padding: 0 7px 7px;
+  border: 1px solid #063f66; border-radius: 11px; color: #133956;
+  background: linear-gradient(#e0fcffed,#59baffaa 20px,#d7f6ffc0 38px,#9ad5f4cf);
+  box-shadow: inset 0 0 0 1px #faffffad, 0 10px 38px #01152599;
+  font: 15px/1.45 "Segoe UI",Tahoma,sans-serif; scrollbar-width: thin; backdrop-filter: blur(14px);
+}
+#pals::backdrop {background:#00172d63}
+#pals header,#pals .share,#pals .actions,#pals li,#pals fieldset {display:flex; gap:9px; align-items:center}
+#pals header {height:36px; text-shadow:0 0 5px white; color:#122636; padding-left:6px}
+#pals .buddies {display:flex; align-items:end; height:21px}
+.buddies i {position:relative; background:linear-gradient(#ffefbe,#ff993b); border:1px solid #be6821; border-radius:9px 9px 3px 3px; width:13px; height:12px}
+.buddies i:before {content:"";position:absolute; left:0; top:-8px; width:9px; height:9px; background:inherit; border:inherit; border-radius:100%}
+.buddies i:nth-child(2) {background:linear-gradient(#ddffa5,#65c40c); border-color:#468607; margin:0 -4px; height:15px; z-index:1}
+.buddies i:last-child {background:linear-gradient(#b6fcff,#209cf8); border-color:#145daa}
+#pals section {background:linear-gradient(#e5f6ff, white 100px,#f4faff 88%,#dcecf7); padding:18px 23px; border:1px solid #407194; border-radius:4px}
+#pals h2 {margin:0; font-size:25px; color:#07518b; font-weight:600}
+#pals p {margin:5px 0 13px}
+#pals input,#pals button {font:inherit; color:#133956}
+#pals input:not([type=radio]) {background:white; border:1px solid #7296b6; border-radius:3px; padding:7px 9px; width:100%; min-width:0; box-shadow:inset 0 2px 4px #18416818}
+#pals button {cursor:pointer; white-space:nowrap; font-weight:600; padding:6px 14px; border:1px solid #557f9d; border-radius:6px; box-shadow:inset 0 0 0 1px #ffffffc0, 0 1px 2px #22374c26; background:linear-gradient(#fff,#edf9ff 47%,#d7e7ef 51%,#eefaff)}
+#pals button.primary {color:white; border-color:#064e97; background:linear-gradient(#79edff,#28bcff 46%,#0b92e2 51%,#0068b9 92%,#16c5e9); text-shadow:0 1px 2px #065089}
+#pals button:hover {filter:brightness(1.06);box-shadow:0 0 6px #32baff; border-color:#0094ee}
+#pals button:active {transform:translateY(1px)}
+#pals button:disabled {opacity:.56;cursor:default}
+#pals #hide-pals {margin-left:auto; align-self:start; width:46px; height:25px; background:linear-gradient(#ffab9d,#ed6344 47%,#c7350c 51%,#ff8a59); border-color:#843829; color:white; font:bold 22px/20px Arial; padding:0; border-radius:0 0 6px 6px}
+#pals label,#pals legend {font-weight:600}
+#pals label input:not([type=radio]) {font-weight:400; display:block; margin-top:4px}
+#pals fieldset {padding:0; margin:14px 0; border:0; flex-wrap:wrap}
+#pals legend {margin-bottom:5px}
+#pals fieldset label {flex:1; border:1px solid #9cbcd1; border-radius:7px; padding:8px; cursor:pointer; background:white; white-space:nowrap}
+#pals fieldset label:has(:checked) {background:linear-gradient(#f1fcff,#bfebff); border-color:#0297f6;box-shadow:inset 0 0 0 2px white}
+#pals small, #pals .muted {color:#436381; font-weight:400; font-size:13px;display:block;margin:12px 0}
+#pals small {margin:3px 0 1px}
+#pals .actions {justify-content:flex-end; flex-wrap:wrap}
+#pals .share {margin:9px 0}
+#pals #leave {margin-right:auto}
+#pals ol {padding:0;margin:8px 0 12px}
+#pals li {height:38px; border-bottom:1px solid #cfdeea}
+#pals li span {color:#496883;font-size:13px}
+#pals li button {margin-left:auto; padding:3px 9px;font-size:13px}
+#pals li::before {content:""; width:11px; height:11px; border-radius:50%; background:radial-gradient(circle at 40% 25%,white,#96df20 30%,#219522); border:1px solid #4c9b0d}
+#pals li.offline::before {filter:grayscale(1); opacity:.6}
+#messages {height:105px; overflow-y:auto; background:white; padding:6px 9px; border:1px solid #96b2c7; font-size:14px; overflow-wrap:anywhere}
+#network-status {margin-top:10px; background:#fff6cc; color:#683f06; padding:7px 10px;border:1px solid #dcc680; border-radius:4px}
+#mic-live,#online-note {position:fixed; z-index:1; top:8px; left:50%; transform:translateX(-50%); pointer-events:none; border-radius:6px; background:#0c192bf2; border:1px solid #81cbff; font-size:14px; padding:5px 12px; max-width:70vw; overflow-wrap:anywhere}
+#mic-live {top:auto; bottom:6px;left:8px;transform:none; color:#caff92}
+#online-note {text-align:center}
