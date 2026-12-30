@@ -30,6 +30,11 @@
   }
   function show() {
     if (!panel.open) panel.showModal();
+    if (window.OutbidTouch.active) {
+      el('hide-pals').focus({preventScroll:true});
+      panel.scrollTop=0;
+      return;
+    }
     if (!peer) el('handle').focus();
     else if (playing) el('line').focus();
   }
@@ -141,7 +146,7 @@
       mic.getAudioTracks()[0].onended=mute;
       el('mic-live').hidden=false;
       el('voice').textContent='Mute mic';
-      status('Mic on. Roommates nearby can hear you. Press M in game to mute.');
+      status('Mic on. Roommates nearby can hear you. '+(window.OutbidTouch.active?'Tap the mic indicator to mute.':'Press M in game to mute.'));
       updateVoice();
     } catch {status('No microphone available. Check browser permission or use text chat.');}
     finally {micPending=false;}
@@ -178,7 +183,7 @@
     el('play').textContent=playing?'Back to game':'Start game';
     el('leave').textContent=hosting()?'Close apartment':'Leave';
     el('voice').hidden=!playing;
-    el('hint').textContent=playing?'Tab opens 4B Pals. Send cash, chat, or switch on proximity voice. Time keeps moving.':
+    el('hint').textContent=playing?(window.OutbidTouch.active?'Tap 4B Pals':'Press Tab')+' to send cash, chat, or switch on proximity voice. Time keeps moving.':
       (hosting()?'Share your invite with up to three friends. They can also move in after you start. Keep this tab active.':'Waiting for the host to start the game. Your lifestyle stays private.');
     updateVoice();
   }

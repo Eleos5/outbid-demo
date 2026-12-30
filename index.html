@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>OUTBID! · Buy low. Sell high. Make rent.</title>
 <meta name="description" content="Play OUTBID! in your browser. It's January 2009. Flip collectibles from your bedroom PC and make rent in apartment 4B.">
 <meta name="theme-color" content="#065ca4">
@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
 <link rel="stylesheet" href="apartments.css">
+<link rel="stylesheet" href="touch.css">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #03101a; color: white; font: 16px/1.4 "Segoe UI", Tahoma, sans-serif; }
@@ -47,7 +48,18 @@
 </head>
 <body>
 <main>
-  <canvas id="canvas" tabindex="0" width="1280" height="720" aria-label="OUTBID! game"></canvas>
+  <div id="screen"><div id="stage">
+    <canvas id="canvas" tabindex="0" width="1280" height="720" aria-label="OUTBID! game"></canvas>
+    <div id="walk-pad" hidden>
+      <div id="stick" aria-hidden="true"><i></i></div>
+      <button id="use" aria-label="Interact">Use</button>
+      <button id="friends">4B Pals</button>
+      <button id="pause" aria-label="Pause"><i></i></button>
+    </div>
+    <button id="fit" hidden>Fit screen</button>
+    <div id="online-note" role="status" hidden></div>
+    <button id="mic-live" hidden>● Mic on · M to mute</button>
+  </div></div>
   <div id="load">
     <div id="splash">
       <img id="logo" src="outbid.png" alt="OUTBID!" width="2172" height="724">
@@ -60,7 +72,7 @@
       </div>
     </div>
     <footer>
-      <span>Desktop · Keyboard and mouse · Saves in this browser</span>
+      <span id="device-hint">Keyboard and mouse · Saves in this browser</span>
       <a target="_blank" rel="noopener" href="CREDITS.txt">Credits</a>
       <a target="_blank" rel="noopener" href="Godot-LICENSE.txt">Godot license</a>
       <a target="_blank" rel="noopener" href="Godot-COPYRIGHT.txt">Notices</a>
@@ -68,8 +80,6 @@
     </footer>
   </div>
 </main>
-<div id="online-note" role="status" hidden></div>
-<div id="mic-live" hidden>● Mic on · M to mute</div>
 <dialog id="pals" aria-labelledby="pals-title">
   <header><span class="buddies" aria-hidden="true"><i></i><i></i><i></i></span>
     <b id="pals-title">4B Pals</b><span id="room-count"></span><button type="button" id="hide-pals" aria-label="Close">×</button>
@@ -101,6 +111,7 @@
   </section>
 </dialog>
 <script src="peerjs.min.js"></script>
+<script src="touch.js"></script>
 <script src="apartments.js"></script>
 <script src="index.js"></script>
 <script>
@@ -119,11 +130,11 @@
 
   async function start() {
     const missing = Engine.getMissingFeatures({ threads: false });
-    if (missing.length || !canvas.requestPointerLock) {
-      failed('Use a desktop browser with WebGL 2, WebAssembly and mouse capture enabled. Check that hardware acceleration is on.');
+    if (missing.length || (!OutbidTouch.active && !canvas.requestPointerLock)) {
+      failed('Use a browser with WebGL 2, WebAssembly and touch or mouse controls. Check that hardware acceleration is on.');
       return;
     }
-    const game = new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35167176,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+    const game = new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":35175852,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
     await game.startGame({
       canvas,
       onProgress(current, total) {
